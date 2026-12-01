@@ -1,0 +1,10 @@
+# Secrets
+API_gemini_key.txt
+
+# Environment
+.venv/
+__pycache__/
+.DS_Store
+
+# Old project (contains .env and databases)
+old_project_archive/

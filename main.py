@@ -11,7 +11,7 @@ DATA_FOLDER = "words"  # processed CSV
 UPLOAD_FOLDER = "words_uploaded"  # raw Anki exports
 CSV_NAME = "words.csv"
 COLUMNS = ["reading", "kanji", "meaning", "tag"]
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-3.5-flash"
 
 
 def load_api_key():
@@ -87,12 +87,13 @@ def get_example(kanji, reading, meaning):
     client = genai.Client(api_key=load_api_key())
     prompt = (
         f"일본어 단어: {kanji} ({reading}), 뜻: {meaning}\n"
-        "이 단어를 사용한 JLPT N2 수준의 자연스러운 일본어 예문을 1개 만들어줘.\n"
+        "이 단어를 사용한 자연스러운 일본어 예문을 1개 만들어줘.\n"
         "형식:\n"
         "일본어: (예문)\n"
         "읽기: (히라가나)\n"
         "한국어: (번역)"
     )
+    print("생성 중...")
     response = client.models.generate_content(model=MODEL, contents=prompt)
     return response.text
 
